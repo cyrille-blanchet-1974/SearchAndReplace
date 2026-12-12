@@ -11,7 +11,7 @@ pub fn start_thread_read(to_search: Sender<String>, fic: &str) -> JoinHandle<()>
         let input = File::open(&file);
         match input {
             Err(e) => {
-                println!("Error reading file {} => {}", &file, e);
+                println!("Error reading file {} => {}", file, e);
             }
             Ok(f) => {
                 let buffered = BufReader::new(f);
@@ -26,7 +26,7 @@ pub fn start_thread_read(to_search: Sender<String>, fic: &str) -> JoinHandle<()>
                             }
                         }
                         Err(e) => {
-                            println!("Error reading file {} line {}=> {}", &file, num_line, e);
+                            println!("Error reading file {} line {}=> {}", file, num_line, e);
                             process::exit(-1);
                         }
                     }
